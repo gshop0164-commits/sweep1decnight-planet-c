@@ -9,7 +9,9 @@ const limit = 159;
 
 const problems: string[] = [];
 if (seasonComplaint.trim().length === 0) problems.push("entry is blank");
-if (seasonComplaint.split("\n").length !== 1) problems.push("entry spans multiple lines");
+if (seasonComplaint.split("\n").length !== 1) {
+  problems.push("entry spans multiple lines");
+}
 if (seasonComplaint.length > limit) {
   problems.push(`entry is ${seasonComplaint.length} chars, limit is ${limit}`);
 }
@@ -22,4 +24,4 @@ const outFile = path.join(outDir, "entry.txt");
 fs.writeFileSync(outFile, seasonComplaint, "utf8");
 const saved = fs.readFileSync(outFile, "utf8");
 if (saved !== seasonComplaint) throw new Error("entry.txt does not match the review");
-console.log(`Saved ${saved.length}-character review to ${outFile}`);
+console.log(`Saved ${saved.length}-character review to ${outFile} (limit ${limit})`);
